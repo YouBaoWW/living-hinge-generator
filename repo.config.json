@@ -1,0 +1,19 @@
+{
+  "repo_name": "living-hinge-generator",
+  "description": "A browser-based living hinge generator for creating laser-cut SVG and DXF patterns from bend geometry and cut settings.",
+  "visibility": "public",
+  "homepage": "https://yeshan-jun.github.io/living-hinge-generator/",
+  "topics": [
+    "living-hinge-generator",
+    "living-hinge",
+    "laser-cutting",
+    "kerf-bending",
+    "svg-generator",
+    "dxf-generator",
+    "laser-cutter-tools"
+  ],
+  "default_branch": "main",
+  "create_readme": false,
+  "source_stack": "html + css + js",
+  "pages_stack": "html + css + js"
+}

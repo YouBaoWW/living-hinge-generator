@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- VARIABLE1 -->
+  <!-- VARIABLE2 -->
+  <!-- VARIABLE3 -->
+  <!-- VARIABLE4 -->
+  <!-- VARIABLE5 -->
+  <!-- VARIABLE6 -->
+  <!-- VARIABLE7 -->
+  <!-- VARIABLE8 -->
+  <!-- VARIABLE9 -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Living Hinge Generator – Create SVG & DXF Patterns</title>
+  <meta name="description" content="Generate laser-cut living hinge patterns from bend angle, radius, material thickness and kerf. Preview instantly and download ready-to-use SVG or DXF files.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Living Hinge Generator – Create SVG & DXF Patterns">
+  <meta property="og:description" content="Create laser-cut living hinge patterns with live preview, target bend geometry, SVG/DXF export and test swatches.">
+  <meta property="og:url" content="https://yeshan-jun.github.io/living-hinge-generator/">
+  <link rel="canonical" href="https://yeshan-jun.github.io/living-hinge-generator/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Living Hinge Generator home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 6h7v20H5zM20 6h7v20h-7zM12 9h8M12 13h8M12 17h8M12 21h8" />
+      </svg>
+      <span>Living Hinge Generator</span>
+    </a>
+    <a class="github-link" href="https://github.com/yeshan-jun/living-hinge-generator" rel="nofollow" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.24c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.16 1.19A10.9 10.9 0 0 1 12 6.03c.98 0 1.94.13 2.85.38 2.19-1.5 3.16-1.19 3.16-1.19.63 1.6.23 2.78.11 3.08.75.81 1.2 1.84 1.2 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.15v3.27c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Living Hinge Generator</h1>
+        <p>Set your bend geometry, tune the cut pattern, preview it instantly, and export SVG or DXF for laser cutting.</p>
+      </div>
+
+      <div class="tool-shell">
+        <form class="controls" id="hinge-form" novalidate>
+          <div class="mode-row" aria-label="Generator mode">
+            <button class="mode-button is-active" type="button" data-mode="target">Target Bend</button>
+            <button class="mode-button" type="button" data-mode="manual">Manual Size</button>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <h2>Geometry</h2>
+              <p>Define the finished bend area.</p>
+            </div>
+            <label class="unit-select">Units
+              <select id="unit" name="unit">
+                <option value="mm" selected>mm</option>
+                <option value="in">inch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field-grid target-fields" id="target-fields">
+            <label>
+              <span>Bend angle <b>°</b></span>
+              <input id="angle" name="angle" type="number" min="1" max="360" step="1" value="90" inputmode="decimal">
+            </label>
+            <label>
+              <span>Inside radius <b data-unit-label>mm</b></span>
+              <input id="radius" name="radius" type="number" min="0" step="0.1" value="20" inputmode="decimal">
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              <span>Hinge height <b data-unit-label>mm</b></span>
+              <input id="height" name="height" type="number" min="1" step="0.1" value="100" inputmode="decimal">
+            </label>
+            <label id="manual-width-field" hidden>
+              <span>Hinge width <b data-unit-label>mm</b></span>
+              <input id="manual-width" name="manualWidth" type="number" min="1" step="0.1" value="34" inputmode="decimal">
+            </label>
+            <label>
+              <span>Material thickness <b data-unit-label>mm</b></span>
+              <input id="thickness" name="thickness" type="number" min="0" step="0.1" value="3" inputmode="decimal">
+            </label>
+            <label>
+              <span>Laser kerf <b data-unit-label>mm</b></span>
+              <input id="kerf" name="kerf" type="number" min="0" step="0.01" value="0.15" inputmode="decimal">
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-heading compact">
+            <div>
+              <h2>Pattern</h2>
+              <p>Choose the cut style and spacing.</p>
+            </div>
+          </div>
+
+          <div class="pattern-picker" role="radiogroup" aria-label="Pattern style">
+            <label class="pattern-option is-selected">
+              <input type="radio" name="pattern" value="straight" checked>
+              <span class="pattern-icon straight" aria-hidden="true"></span>
+              <span>Straight</span>
+            </label>
+            <label class="pattern-option">
+              <input type="radio" name="pattern" value="diamond">
+              <span class="pattern-icon diamond" aria-hidden="true"></span>
+              <span>Diamond</span>
+            </label>
+            <label class="pattern-option">
+              <input type="radio" name="pattern" value="cross">
+              <span class="pattern-icon cross" aria-hidden="true"></span>
+              <span>Cross</span>
+            </label>
+            <label class="pattern-option">
+              <input type="radio" name="pattern" value="wave">
+              <span class="pattern-icon wave" aria-hidden="true"></span>
+              <span>Wave</span>
+            </label>
+          </div>
+
+          <div class="field-grid pattern-fields">
+            <label>
+              <span>Cut length <b data-unit-label>mm</b></span>
+              <input id="cut-length" name="cutLength" type="number" min="0.1" step="0.1" value="15" inputmode="decimal">
+            </label>
+            <label>
+              <span>Cut spacing <b data-unit-label>mm</b></span>
+              <input id="spacing" name="spacing" type="number" min="0.1" step="0.1" value="4" inputmode="decimal">
+            </label>
+            <label>
+              <span>Bridge width <b data-unit-label>mm</b></span>
+              <input id="bridge" name="bridge" type="number" min="0.1" step="0.1" value="3" inputmode="decimal">
+            </label>
+            <label>
+              <span>Edge margin <b data-unit-label>mm</b></span>
+              <input id="margin" name="margin" type="number" min="0" step="0.1" value="2" inputmode="decimal">
+            </label>
+          </div>
+
+          <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+
+          <div class="primary-actions">
+            <button class="primary-button" type="submit">Generate Pattern</button>
+            <button class="secondary-button" type="button" id="reset-button">Reset</button>
+          </div>
+        </form>
+
+        <section class="preview-panel" aria-labelledby="preview-title">
+          <div class="preview-head">
+            <div>
+              <span class="eyebrow">Live preview</span>
+              <h2 id="preview-title">Cut Pattern</h2>
+            </div>
+            <span class="preview-scale" id="preview-scale">34 × 100 mm</span>
+          </div>
+
+          <div class="preview-stage" id="preview-stage">
+            <svg id="preview-svg" role="img" aria-label="Living hinge pattern preview"></svg>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-item">
+              <span>Hinge width</span>
+              <strong id="result-width">33.77 mm</strong>
+            </div>
+            <div class="result-item">
+              <span>Cut paths</span>
+              <strong id="result-paths">0</strong>
+            </div>
+            <div class="result-item">
+              <span>Segments</span>
+              <strong id="result-segments">0</strong>
+            </div>
+            <div class="result-item">
+              <span>Pattern</span>
+              <strong id="result-pattern">Straight</strong>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            <button type="button" class="download-button" id="download-svg">Download SVG</button>
+            <button type="button" class="download-button" id="download-dxf">Download DXF</button>
+            <button type="button" class="ghost-button" id="copy-svg">Copy SVG</button>
+          </div>
+          <button type="button" class="swatch-button" id="download-swatches">
+            <span>Generate Test Swatches</span>
+            <small>6 spacing variants in one SVG</small>
+          </button>
+          <div id="action-message" class="action-message" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="workflow-title">
+      <div class="content-heading">
+        <span class="eyebrow">Workflow</span>
+        <h2 id="workflow-title">From bend target to cut file</h2>
+      </div>
+      <div class="steps-grid">
+        <article><strong>1</strong><h3>Define the bend</h3><p>Enter angle, inside radius, height, material thickness and laser kerf.</p></article>
+        <article><strong>2</strong><h3>Tune the pattern</h3><p>Select a pattern and adjust cut length, spacing, bridges and edge margin.</p></article>
+        <article><strong>3</strong><h3>Export the result</h3><p>Download SVG or DXF and bring the geometry into your laser-cutting workflow.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section formula-section" aria-labelledby="formula-title">
+      <div>
+        <span class="eyebrow">Target Bend Mode</span>
+        <h2 id="formula-title">Automatic hinge-zone sizing</h2>
+        <p>The generator sizes the flexible zone from the centerline arc length of the requested bend.</p>
+      </div>
+      <div class="formula-card" aria-label="Hinge width formula">
+        <code>center radius = inside radius + thickness / 2</code>
+        <code>hinge width = center radius × angle (radians)</code>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Living Hinge Generator</footer>
+</body>
+</html>
